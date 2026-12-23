@@ -4,7 +4,7 @@ BriefReady turns a vague project or client request into an editable working brie
 
 ## Try it
 
-Open the deployed product: **deployment link pending**.
+Open the deployed product: <https://sebin-gg.github.io/briefready-codeunited-2026/>.
 
 Or open `index.html` in a current browser. No account, server, API key, or build step is needed. The sample request is loaded on first visit so the full flow is visible immediately.
 

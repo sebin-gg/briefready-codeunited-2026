@@ -6,12 +6,10 @@
 
 **Team:** [TEAM NAME]  
 **Members:** [ADD EACH MEMBER; EACH PERSON FILES THEIR OWN ENTRY]  
-**Round deadline:** 10:00 AM IST, 23 December 2026 (as supplied by the team)
-
 ## Seven requested items
 
-1. **Working product:** [DEPLOYMENT URL — add after deployment]
-2. **Public source repository:** [PUBLIC REPOSITORY URL — add after publishing]
+1. **Working product:** <https://sebin-gg.github.io/briefready-codeunited-2026/>
+2. **Public source repository:** <https://github.com/sebin-gg/briefready-codeunited-2026>
 3. **Updated PDF:** `round2-briefready.pdf` in this folder.
 4. **Completed features:** no-login product; paste/sample request; local extraction; confirmed requirements; open decisions and client questions; verbatim original request; editable sections; deliverables checklist; plain-text copy; print-to-PDF; browser-local save; responsive layout.
 5. **Tech details:** one static HTML page using semantic HTML, CSS, and vanilla JavaScript. No backend, database, framework, package dependencies, or external AI service. Browser `localStorage` holds the draft on the current device.
