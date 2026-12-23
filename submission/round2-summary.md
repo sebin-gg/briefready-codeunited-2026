@@ -34,4 +34,4 @@ Every participant must file their own entry. Add each person's own role and desc
 
 ## Evidence and disclosure
 
-The repository was created for this submission from an empty project directory. It uses no pre-existing application template, package dependency, or external AI API. The page implementation was generated with Codex assistance; the participant should accurately describe their own review and changes. Google Fonts are loaded from Google Fonts when online.
+The repository was created for this submission from an empty project directory and is published under MIT. It uses no pre-existing application template, package dependency, or external AI API. The page implementation was generated with Codex assistance; the participant should accurately describe their own review and changes. Google Fonts are loaded from Google Fonts when online.

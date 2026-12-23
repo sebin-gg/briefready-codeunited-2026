@@ -32,6 +32,7 @@ Briefs and edits are stored in browser `localStorage`. The app sends no request 
 
 - Semantic HTML, CSS, and vanilla JavaScript in one static page.
 - No backend, database, framework, package dependency, or external AI service.
+- MIT licensed; see [`LICENSE`](LICENSE).
 - `localStorage` keeps the request and editable brief on the current browser profile.
 - Google Fonts are an optional visual enhancement; system font fallbacks are defined.
 
