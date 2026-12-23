@@ -37,24 +37,26 @@ Briefs and edits are stored in browser `localStorage`. The app sends no request 
 
 ## What changed from the Round 1 plan
 
-The Round 1 plan described a paste-to-brief workflow with editable, copyable sections. This build delivers that core workflow as a usable static product. It adds a client-side deterministic organizer rather than a hosted AI service, which keeps the demo usable without sign-in or credentials and avoids sending client text off-device. Follow-up prompts are generated from missing details and simple keyword checks. This makes the product reliable to open but less capable than a language model on nuanced requests.
+The Round 1 plan proposed a local Ollama model, span validation, three-way labels, contradiction detection, risk-ranked questions, eight typed brief fields, SQLite sessions, and an audit log. This build narrows that architecture to a static, client-side keyword organizer. It keeps the no-login and local-text goals, while dropping model extraction, span-level evidence validation, contradiction detection, risk estimates, typed fields, database sessions, and audit history. Explicitly found requirements include a matching request sentence as a source quote. Follow-up prompts use missing-detail and keyword checks. The product is usable now but less capable than the planned system on nuance and conflicting statements. No interviews or quantitative evaluation results are claimed.
 
 ## Round 3 improvements
 
-1. **Requirement traceability and approval states:** link every brief item to its exact source sentence, record who confirmed it, and show unresolved decisions before export. This makes review evidence and scope changes inspectable.
-2. **Reusable project workspaces and revision history:** save multiple briefs, compare versions, and restore earlier edits. This changes BriefReady from a one-request utility into a repeatable project handoff tool.
-3. **Domain-aware brief generation:** add selectable project templates and richer parsers for web, event, and service requests, with explicit confidence and evidence for each extracted item. Users can correct the source instead of trusting unsupported assumptions.
+1. **Request versioning:** paste a revised client request and show a sentence and requirement level diff, surfacing what the client answered, what changed meaning, and what remains unanswered.
+2. **Risk-ranked questions and a client-ready sheet:** score each open field by the other decisions that depend on it, then create an editable question sheet that quotes the client's wording and orders questions by the work they unblock.
+3. **Measured local model path:** add optional Ollama-backed extraction and compare it against the rule-only baseline on a published, hand-labelled request set. Keep source validation in code and report measured quality and resource needs before choosing a default.
 
 These are planned Round 3 improvements. They are not claimed as completed features in this build.
 
 ## Known bugs and limitations
 
-- Extraction uses lightweight English keyword rules. It can miss implied requirements, misclassify wording, or suggest a question the request already answers.
+- Extraction uses lightweight English keyword rules. It can miss implied requirements, misclassify wording, or suggest a question the request already answers. Source quotes identify a matching sentence but do not validate that each generated label is entailed by it.
 - Generated output needs human review. The app does not verify feasibility, dates, budgets, or client intent.
 - Local browser storage is tied to one browser profile and device. Clearing site data removes saved work; there is no sync or recovery.
 - Export uses the browser print dialog. Layout depends on browser and print settings.
 - Google Fonts need network access; the app falls back to local fonts if unavailable.
+- Contradiction detection, risk estimates, span-level validation, audit history, model-backed extraction, user research, and a measured evaluation set are not implemented or claimed.
+- Codex assisted with the implementation. Each participant must state their own review, changes, and contribution in their individual entry.
 
 ## Submission
 
-See [`submission/round2-summary.md`](submission/round2-summary.md) and [`submission/round2-briefready.pdf`](submission/round2-briefready.pdf) for the submission pack. Team and per-member details must be completed by participants before filing.
+See [`submission/round2-summary.md`](submission/round2-summary.md) and [`submission/round2-briefready.pdf`](submission/round2-briefready.pdf) for the submission pack. Complete the personal contribution statement in your own words before filing.

@@ -52,7 +52,7 @@
     function splitSentences(text){return text.replace(/\n+/g,' ').match(/[^.!?]+(?:[.!?]+|$)/g)?.map(x=>clean(x)).filter(Boolean)||[]}
     function analyze(raw){
       const source=raw.trim(), low=source.toLowerCase(), sentences=splitSentences(source);
-      const confirmed=[];const add=(label,rx)=>{if(rx.test(low))confirmed.push(label)};
+      const confirmed=[];const add=(label,rx)=>{if(rx.test(low)){const source=sentences.find(s=>rx.test(s.toLowerCase()))||source;confirmed.push({text:label,source})}};
       add('Create a website or digital experience',/\b(website|web ?app|app|portal|platform|landing page|online)\b/);
       add('Let customers browse products or services',/\b(browse|catalog|catalogue|products?|services?|menu|listings?)\b/);
       add('Let customers place or send an order',/\b(order|ordering|checkout|book(?:ing)?|reserve|purchase|buy)\b/);
@@ -60,7 +60,7 @@
       add('Prioritize a mobile-friendly experience',/\b(phone|mobile|responsive|smartphone)\b/);
       add('Use the supplied photos or brand assets',/\b(photos?|images?|assets?|logo)\b/);
       const dates=sentences.filter(s=>/\b(before|by|until|deadline|launch|due|on)\b.*\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|diwali|week|day|20\d\d)\b/i.test(s));
-      if(dates.length)confirmed.push('Target timing: '+dates.join(' '));
+      if(dates.length)confirmed.push({text:'Target timing: '+dates.join(' '),source:dates[0]});
       const platforms=sentences.filter(s=>/\b(ios|android|web|website|whatsapp|email|slack)\b/i.test(s));
       const deliver=[];
       if(/website|web ?app|landing page|portal|platform|online/i.test(low))deliver.push('Mobile-friendly ordering website');
@@ -79,10 +79,10 @@
       if(/\b(delivery|pickup|pick-up|collection)\b/i.test(low)&&!/\b(area|address|location|radius|zone)\b/i.test(low))unknown.push(['Fulfilment','Which pickup locations or delivery areas should be supported?']);
       const asks=unknown.slice(0,5);
       const assumptions=confirmed.length?['Only details stated in the request appear as confirmed requirements.']:['No requirements inferred yet. Add detail to the source request or edit this brief directly.'];
-      return {source,confirmed:confirmed.length?confirmed:['Review the original request and confirm the intended outcome'],assumptions,unknown:asks,deliver,summary:sentences.slice(0,2).join(' ')};
+      return {source,confirmed:confirmed.length?confirmed:[{text:'Review the original request and confirm the intended outcome',source:source}],assumptions,unknown:asks,deliver,summary:sentences.slice(0,2).join(' ')};
     }
     function section(icon,title,count,content,cls=''){return `<section class="section ${cls}"><h3 class="section-heading"><span class="section-icon">${icon}</span>${title}<span class="section-count">${count}</span></h3>${content}</section>`}
-    function editableList(items,check=false){return `<div class="list">${items.map((x,i)=>`<div class="item">${check?`<input type="checkbox" aria-label="Mark deliverable ${i+1} complete">`:'<span class="section-icon" style="width:15px;height:15px;background:#edf3ed;font-size:9px">✓</span>'}<div class="editable" contenteditable="true" spellcheck="true">${esc(x)}</div></div>`).join('')}</div>`}
+    function editableList(items,check=false){return `<div class="list">${items.map((entry,i)=>{const x=typeof entry==='string'?{text:entry}:entry;return `<div class="item">${check?`<input type="checkbox" aria-label="Mark deliverable ${i+1} complete">`:'<span class="section-icon" style="width:15px;height:15px;background:#edf3ed;font-size:9px">✓</span>'}<div class="editable" contenteditable="true" spellcheck="true">${esc(x.text)}${x.source?`<div style="font-size:10px;color:#858b83;margin-top:3px">↳ “${esc(x.source)}”</div>`:''}</div></div>`}).join('')}</div>`}
     function render(data){
       bodyEl.innerHTML=section('✓','Confirmed requirements',String(data.confirmed.length).padStart(2,'0'),editableList(data.confirmed))+section('?','Open decisions',`${String(data.unknown.length).padStart(2,'0')} questions`,data.unknown.length?`<div class="ask-list">${data.unknown.map(([topic,q])=>`<div class="question editable" contenteditable="true" spellcheck="true"><b>${esc(topic)} · </b>${esc(q)}</div>`).join('')}</div>`:'<div class="question editable" contenteditable="true">No open decisions detected. Ask the client to confirm scope and acceptance criteria.</div>')+section('“','Original request','quoted verbatim',`<div class="quote editable" contenteditable="true" spellcheck="true">${esc(data.source)}</div>`)+section('☷','Deliverables checklist',`${String(data.deliver.length).padStart(2,'0')} items`,editableList(data.deliver,true),'deliverables')+section('↗','Questions to send back',String(data.unknown.length).padStart(2,'0'),data.unknown.length?editableList(data.unknown.map(([topic,q])=>`${q}`)):'<div class="item"><span class="section-icon">↗</span><div class="editable" contenteditable="true">What does success look like, and who will approve the finished work?</div></div>');
       document.querySelector('#briefMeta').textContent=`${new Date().toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})} · edit any line in place`;
